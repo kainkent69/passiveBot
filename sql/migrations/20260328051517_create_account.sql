@@ -1,0 +1,16 @@
+-- +goose Up
+-- the accounts
+CREATE TABLE IF NOT EXISTS accounts (
+	id BIGSERIAL PRIMARY KEY,
+	uname VARCHAR(255) NOT NULL UNIQUE,
+	email VARCHAR(255) NOT NULL UNIQUE,
+	passwd TEXT NOT NULL,
+
+	up TIMESTAMP NOT NULL DEFAULT NOW(),
+	crt TIMESTAMP NOT NULL DEFAULT NOW()
+);
+
+
+-- +goose Down
+SELECT 'down SQL query';
+DROP TABLE accounts;

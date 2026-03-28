@@ -1,0 +1,22 @@
+-- +goose Up
+CREATE TABLE IF NOT EXISTS topups (
+	id BIGSERIAL PRIMARY KEY,
+	usr BIGINT NOT NULL REFERENCES accounts(id),
+	ore BIGINT NOT NULL DEFAULT 0,
+	coin BIGINT NOT NULL DEFAULT 0
+);
+
+
+
+-- topout
+CREATE TABLE IF NOT EXISTS topouts (
+	id BIGSERIAL PRIMARY KEY,
+	usr BIGINT NOT NULL REFERENCES accounts(id),
+	amount BIGINT NOT NULL DEFAULT 0,
+	address VARCHAR(255) NOT NULL DEFAULT 0
+);
+
+
+-- +goose Down
+DROP TABLE topups;
+DROP TABLE topouts;

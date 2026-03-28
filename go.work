@@ -1,0 +1,9 @@
+go 1.26.1
+
+use (
+	.
+	./micropay/cache
+	./micropay/db
+	./micropay/retry
+	./micropay/reward
+)

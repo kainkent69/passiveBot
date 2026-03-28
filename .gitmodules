@@ -1,0 +1,3 @@
+[submodule "micropay"]
+	path = micropay
+	url = https://github.com/kainkent69/micropay/

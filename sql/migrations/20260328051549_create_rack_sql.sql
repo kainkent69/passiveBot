@@ -1,0 +1,16 @@
+-- +goose Up
+CREATE TABLE IF NOT EXISTS generators (
+	id BIGSERIAL PRIMARY KEY, 
+	usr BIGINT REFERENCES accounts(id),
+	credit BIGINT NOT NULL DEFAULT 0, 
+	pps BIGINT  NOT NULL DEFAULT 33,
+	pow BIGINT NOT NULL DEFAULT 0,
+
+	-- states and data
+	autoPay BIGINT NOT NULL DEFAULT 0,
+	crt TIMESTAMP NOT NULL DEFAULT NOW()
+);
+
+
+-- +goose Down
+DROP TABLE generators;
