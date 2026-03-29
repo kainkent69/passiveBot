@@ -14,10 +14,10 @@ import (
 	togrant is to provide to all packets
 	grant is the amount to be given
 */
-func InitMaster(count int, balance, togrant, grant int64) {
+func NewMaster(count int, balance, togrant, grant int64) *Master {
 	slog.Info("master: init ")
 	slog.Debug("called with: ", "count", count, "balalnce", balance, "to grant", togrant, "grant", grant)
-	MasterPacket = Master{
+	master := &Master{
 		counter: 0,
 		Packet: Packet{
 			Balance: balance,
@@ -33,12 +33,14 @@ func InitMaster(count int, balance, togrant, grant int64) {
 	individualBalace = toprocess / int64(count)
 	slog.Info("master: crating children", "count", count)
 	for range count {
-		MasterPacket.counter++
+		master.counter++
 		packet := &Packet{
 			Balance: individualBalace,
-			Id:      MasterPacket.counter,
+			Id:      master.counter,
+			master:  master,
 		}
-		slog.Debug("children: created new", "id", MasterPacket.counter)
-		MasterPacket.Children = append(MasterPacket.Children, packet)
+		slog.Debug("children: created new", "id", master.counter)
+		master.Children = append(master.Children, packet)
 	}
+	return master
 }
